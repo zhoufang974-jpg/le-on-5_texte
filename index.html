@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第五课</title>
+    <!-- 修复图标库链接，确保图标正常显示 -->
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", Arial, sans-serif;
+        }
+
+        /* 页面容器 */
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* 标题样式 */
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        /* 每一组内容的样式 */
+        .sentence-group {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #fff;
+            border-radius: 6px;
+        }
+
+        /* 每行文本+图标容器样式 */
+        .text-row {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        /* 播放语音按钮样式 */
+        .play-icon {
+            font-size: 16px;
+            color: #ff6b00; /* 橙色区分播放按钮 */
+            cursor: pointer;
+            margin-right: 8px;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.3s;
+            flex-shrink: 0; /* 防止图标被压缩 */
+        }
+
+        .play-icon:hover {
+            color: #e05a00;
+        }
+
+        /* 播放中样式 */
+        .play-icon.playing {
+            color: #ff0000;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* 图标按钮样式 */
+        .toggle-icon {
+            font-size: 16px;
+            color: #007bff;
+            cursor: pointer;
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.3s;
+            flex-shrink: 0; /* 防止图标被压缩 */
+        }
+
+        .toggle-icon:hover {
+            color: #0056b3;
+        }
+
+        /* 隐藏状态的图标样式 */
+        .toggle-icon.hidden {
+            color: #dc3545;
+        }
+
+        .toggle-icon.hidden:hover {
+            color: #c82333;
+        }
+
+        /* 各行文本的样式 */
+        .text-content {
+            flex: 1;
+        }
+
+        .chinese {
+            font-size: 18px;
+            color: #212529;
+        }
+
+        .pinyin {
+            font-size: 16px;
+            color: #6c757d;
+        }
+
+        .french {
+            font-size: 16px;
+            color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>第五课</h1>
+        
+        <!-- 句子1：王芳：李明，欢迎你！我给你介绍一下我们公司。 -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this, 'female')"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">王芳：李明，欢迎你！我给你介绍一下我们公司。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">wáng fāng：lǐ míng，huān yíng nǐ！wǒ gěi nǐ jiè shào yí xià wǒ men gōng sī。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Wang Fang: Li Ming, bienvenue! Je vais te présenter notre société.</div>
+            </div>
+        </div>
+
+        <!-- 句子2：王芳：你看，办公室里有电脑、打印机和饮水机。 -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this, 'female')"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">王芳：你看，办公室里有电脑、打印机和饮水机。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">wáng fāng：nǐ kàn，bàn gōng shì lǐ yǒu diàn nǎo、dǎ yìn jī hé yǐn shuǐ jī。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Wang Fang: Tu vois, il y a des ordinateurs, des imprimantes et des distributeurs d'eau dans le bureau.</div>
+            </div>
+        </div>
+
+        <!-- 句子3：王芳：最近天气热，我们都喜欢喝冰水。 -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this, 'female')"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">王芳：最近天气热，我们都喜欢喝冰水。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">wáng fāng：zuì jìn tiān qì rè，wǒ men dōu xǐ huān hē bīng shuǐ。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Wang Fang: Il fait chaud ces derniers temps, nous aimons tous boire de l'eau glacée.</div>
+            </div>
+        </div>
+
+        <!-- 句子4：王芳：洗手间在走廊左边，电梯在右边。 -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this, 'female')"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">王芳：洗手间在走廊左边，电梯在右边。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">wáng fāng：xǐ shǒu jiān zài zǒu láng zuǒ biān，diàn tī zài yòu biān。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Wang Fang: Les toilettes sont à gauche du couloir, et l'ascenseur est à droite.</div>
+            </div>
+        </div>
+
+        <!-- 句子5：王芳：餐厅在一楼，有中餐也有西餐。 -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this, 'female')"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">王芳：餐厅在一楼，有中餐也有西餐。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">wáng fāng：cān tīng zài yì lóu，yǒu zhōng cān yě yǒu xī cān。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Wang Fang: La cantine est au premier étage, il y a de la cuisine chinoise et aussi de la cuisine occidentale.</div>
+            </div>
+        </div>
+
+        <!-- 句子6：王芳：马路对面还有一家奶茶店。你家离公司远吗？ -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this, 'female')"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">王芳：马路对面还有一家奶茶店。你家离公司远吗？</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">wáng fāng：mǎ lù duì miàn hái yǒu yì jiā nǎi chá diàn。nǐ jiā lí gōng sī yuǎn ma？</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Wang Fang: Il y a aussi un magasin de thé au lait de l'autre côté de la route. Est-ce que ta maison est loin de la société?</div>
+            </div>
+        </div>
+
+        <!-- 句子7：李明：不远也不近。走路要40分钟。可是如果开车只要10分钟。 -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this, 'male')"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">李明：不远也不近。走路要40分钟。可是如果开车只要10分钟。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">lǐ míng：bú yuǎn yě bú jìn。zǒu lù yào 40 fēn zhōng。kě shì rú guǒ kāi chē zhǐ yào 10 fēn zhōng。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Li Ming: Ni loin ni près. Il faut 40 minutes à pied. Mais si je conduis, il ne faut que 10 minutes.</div>
+            </div>
+        </div>
+
+        <!-- 句子8：王芳：公司后面有一个停车场，很好停车。 -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this, 'female')"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">王芳：公司后面有一个停车场，很好停车。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">wáng fāng：gōng sī hòu miàn yǒu yí gè tíng chē chǎng，hěn hǎo tíng chē。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Wang Fang: Il y a un parking derrière la société, il est très facile de garer la voiture.</div>
+            </div>
+        </div>
+
+        <!-- 句子9：王芳：出公司向右走50米有一个公交站，向左走80米有一个地铁站。 -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this, 'female')"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">王芳：出公司向右走50米有一个公交站，向左走80米有一个地铁站。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">wáng fāng：chū gōng sī xiàng yòu zǒu 50 mǐ yǒu yí gè gōng jiāo zhàn，xiàng zuǒ zǒu 80 mǐ yǒu yí gè dì tiě zhàn。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Wang Fang: Sortez de la société, marchez 50 mètres à droite, il y a une station de bus, et marchez 80 mètres à gauche, il y a une station de métro.</div>
+            </div>
+        </div>
+
+        <!-- 句子10：李明：太好了，这里非常方便。谢谢你！ -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this, 'male')"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">李明：太好了，这里非常方便。谢谢你！</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">lǐ míng：tài hǎo le，zhè lǐ fēi cháng fāng biàn。xiè xie nǐ！</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Li Ming: C'est génial, c'est très pratique ici. Merci!</div>
+            </div>
+        </div>
+
+        <!-- 句子11：王芳：是啊，我们公司非常方便，可是不太安静。 -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this, 'female')"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">王芳：是啊，我们公司非常方便，可是不太安静。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">wáng fāng：shì a，wǒ men gōng sī fēi cháng fāng biàn，kě shì bú tài ān jìng。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Wang Fang: Oui, notre société est très pratique, mais pas très calme.</div>
+            </div>
+        </div>
+
+        <!-- 句子12：李明：没关系，我喜欢热闹。 -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this, 'male')"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">李明：没关系，我喜欢热闹。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">lǐ míng：méi guān xì，wǒ xǐ huān rè nao。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Li Ming: Ça ne fait rien, j'aime l'agitation.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局语音合成对象
+        const synth = window.speechSynthesis;
+        // 记录当前播放的图标，用于恢复样式
+        let currentPlayingIcon = null;
+
+        // 播放语音函数（新增gender参数区分男女声）
+        function playVoice(icon, gender) {
+            // 停止之前的播放（如果有）
+            if (synth.speaking) {
+                synth.cancel();
+                // 恢复之前播放图标的样式
+                if (currentPlayingIcon) {
+                    currentPlayingIcon.className = "fa fa-play-circle-o play-icon";
+                    currentPlayingIcon = null;
+                }
+            }
+
+            // 获取要播放的中文文本
+            const textContent = icon.nextElementSibling.nextElementSibling;
+            const text = textContent.textContent.trim();
+            
+            if (!text) return;
+
+            // 创建语音实例
+            const utterance = new SpeechSynthesisUtterance(text);
+            // 设置语音参数：区分男女声 + 慢语速
+            utterance.lang = 'zh-CN'; // 中文普通话
+            utterance.rate = 0.7; // 慢语速（0.7），发音自然
+            utterance.volume = 1; // 音量满格
+            utterance.pitch = 1; // 音调正常
+
+            // 选择语音音色：女声/男声
+            const voices = synth.getVoices();
+            if (gender === 'female') {
+                // 优先选择女性语音（zh-CN-Standard-A）
+                const femaleVoice = voices.find(v => v.name === 'zh-CN-Standard-A' || v.gender === 'female');
+                if (femaleVoice) utterance.voice = femaleVoice;
+            } else if (gender === 'male') {
+                // 优先选择男性语音（zh-CN-Standard-B）
+                const maleVoice = voices.find(v => v.name === 'zh-CN-Standard-B' || v.gender === 'male');
+                if (maleVoice) utterance.voice = maleVoice;
+            }
+
+            // 播放开始：修改图标样式
+            icon.className = "fa fa-play-circle-o play-icon playing";
+            currentPlayingIcon = icon;
+
+            // 播放结束：恢复图标样式
+            utterance.onend = function() {
+                icon.className = "fa fa-play-circle-o play-icon";
+                currentPlayingIcon = null;
+            };
+
+            // 播放出错：恢复图标样式
+            utterance.onerror = function() {
+                icon.className = "fa fa-play-circle-o play-icon";
+                currentPlayingIcon = null;
+                alert("语音播放失败，请检查浏览器设置！");
+            };
+
+            // 开始播放
+            synth.speak(utterance);
+        }
+
+        // 预加载语音库（解决首次播放无音色的问题）
+        synth.onvoiceschanged = function() {
+            // 语音库加载完成，无需额外操作
+        };
+
+        // 控制单行文本显示/隐藏的核心函数
+        function toggleRow(icon) {
+            // 获取当前图标对应的文本内容区域
+            const textContent = icon.nextElementSibling;
+            
+            // 判断当前文本是否显示
+            if (textContent.style.display === "none") {
+                // 显示文本，切换为闭眼图标
+                textContent.style.display = "block";
+                icon.className = "fa fa-eye-slash toggle-icon";
+            } else {
+                // 隐藏文本，切换为睁眼图标，并添加隐藏样式
+                textContent.style.display = "none";
+                icon.className = "fa fa-eye toggle-icon hidden";
+            }
+        }
+    </script>
+</body>
+</html>
